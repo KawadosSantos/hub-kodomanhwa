@@ -41,8 +41,27 @@ p,li{font-size:18px;line-height:1.6}
 .personagem h3{font-size:27px;margin:0 0 4px;letter-spacing:-.01em}
 .personagem .papel{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
 .personagem p{font-size:16.5px;color:#d6d6da;margin:0}
-.ambar .papel{color:var(--ouro)}.rosa .papel{color:var(--rosa)}.violeta .papel{color:var(--violeta)}
-.ambar{box-shadow:inset 0 3px 0 var(--ouro)}.rosa{box-shadow:inset 0 3px 0 var(--rosa)}.violeta{box-shadow:inset 0 3px 0 var(--violeta)}
+.personagem .papel{color:var(--cor,var(--ouro))}
+.personagem{box-shadow:inset 0 3px 0 var(--cor,var(--ouro))}
+.elenco.duo{grid-template-columns:repeat(2,1fr);max-width:820px;margin:auto}
+.elenco.quad{grid-template-columns:repeat(4,1fr)}
+.elenco.cinco{grid-template-columns:repeat(3,1fr)}
+.historia-tile{padding:96px 24px;scroll-margin-top:60px}
+.historia-tile.dark{background:var(--preto);color:#f5f5f7}
+.historia-tile.branco{background:#fff}
+.historia-tile.cinza{background:var(--cinza)}
+.historia-cab{text-align:center;max-width:860px;margin:0 auto 52px}
+.historia-cab .kicker{letter-spacing:.3em;text-transform:uppercase;font-size:13px;font-weight:800;color:var(--ouro);margin:0 0 14px}
+.historia-cab h2{margin-bottom:20px}
+.historia-cab .premissa{font-size:clamp(18px,2.4vw,22px);line-height:1.55;color:var(--muted);margin:0}
+.dark .historia-cab .premissa{color:#a1a1a6}
+.historia-blocos{max-width:860px;margin:52px auto 0;text-align:left}
+.historia-blocos .rotulo{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin:28px 0 6px}
+.historia-blocos p{margin:0}
+.branco .personagem,.cinza .personagem{background:var(--grafite);color:#f5f5f7}
+.sem-foto{border:2px dashed #c7c7cc;border-radius:24px;padding:34px;text-align:center;color:var(--muted);max-width:760px;margin:auto}
+@media(max-width:1100px){.elenco.quad{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.elenco.duo,.elenco.quad,.elenco.cinco{grid-template-columns:1fr}.historia-tile{padding:72px 20px}}
 .passos-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
 .passo{background:#fff;border-radius:24px;padding:34px 30px;text-align:left}
 .passo .num{font-size:15px;font-weight:800;letter-spacing:.18em;color:var(--ouro);margin:0 0 16px}
@@ -90,7 +109,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 #mini-cards{top:auto;bottom:12px;right:12px;left:12px;width:auto;flex-direction:row;overflow-x:auto;padding-bottom:2px}
 #mini-cards .mini-titulo{display:none}.mini-card{min-width:178px}body{padding-bottom:108px}nav a{display:none}}
 </style></head><body>
-<nav><span><strong>Kodomanhwa</strong> · Hub do canal</span><span><a href="#elenco">Elenco</a><a href="#formato">Formato</a><a href="#historias">Histórias</a><a href="#alimentar">Como alimentar</a><a href="#adicionar">Adicionar</a><a href="#aprovar">Aprovar</a><span class="data">Atualizado em 15/12/2026</span></span></nav>
+<nav><span><strong>Kodomanhwa</strong> · Hub do canal</span><span><a href="#formato">Formato</a><a href="#historias">Histórias</a><a href="#alimentar">Como alimentar</a><a href="#adicionar">Adicionar</a><a href="#aprovar">Aprovar</a><span class="data">Atualizado em 15/12/2026</span></span></nav>
 <aside id="mini-cards" aria-label="Histórias oficiais"><div class="mini-titulo">Histórias oficiais</div></aside>
 
 <header class="hero">
@@ -107,21 +126,6 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 </div>
 </header>
 
-<section class="tile dark" id="elenco"><div class="wrap centro">
-<h2 class="reveal">Quem deve.<br><span class="ouro">Quem cobra.</span></h2>
-<p class="sub reveal">A história principal do canal: o espadachim mais forte do país, traído pela namorada e pelo irmão no meio da luta contra o Rei Demônio, acorda rank F com o Sistema de Cobrança. Vilões sem remorso. A conta, com juros.</p>
-<div class="elenco">
-<article class="personagem ambar reveal"><img src="img/ji-ho.jpg" alt="Folha oficial do Yoon Ji-ho" loading="lazy"><div class="info">
-<h3>Yoon Ji-ho</h3><p class="papel">Protagonista · Rank F · Olho âmbar</p>
-<p>Garoto normal de 17 anos com a alma da lenda dentro. Heterocromia, cicatriz na sobrancelha e o olho âmbar que acende em glow dourado na hora da cobrança.</p></div></article>
-<article class="personagem rosa reveal"><img src="img/seol-ah.jpg" alt="Folha oficial da Han Seol-ah" loading="lazy"><div class="info">
-<h3>Han Seol-ah</h3><p class="papel">Namorada · Maga de gelo S · Olho verde</p>
-<p>Cabelo rosa, roupa justa, rosto doce de máscara. Na traição, a face vira maléfica e o verde acende. Sabia exatamente o que a poção fazia. A maior dívida do extrato.</p></div></article>
-<article class="personagem violeta reveal"><img src="img/do-hyun.jpg" alt="Folha oficial do Seo Do-hyun" loading="lazy"><div class="info">
-<h3>Seo Do-hyun</h3><p class="papel">Irmão · Espadachim rival A · Olho violeta</p>
-<p>Branco, prata e violeta. Devia a vida ao protagonista, tomou a espada e o título de maior espadachim como troféu, com sorriso no rosto. Sem remorso nenhum.</p></div></article>
-</div></div></section>
-
 <section class="tile" id="formato"><div class="wrap centro">
 <h2 class="reveal">O formato oficial.</h2>
 <p class="sub reveal">Imitando os canais grandes do nicho: a história nasce em páginas de manhwa e o vídeo é a câmera viajando dentro da página.</p>
@@ -134,11 +138,13 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 <article class="passo reveal"><p class="num">06</p><h3>Regra do Wizard</h3><p>Nada é publicado, comprado ou gasto sem o sim dele, vídeo a vídeo. Ele decide a versão final. IA declarada. Bilibili só recebe 1h+ em pacote limpo.</p></article>
 </div></div></section>
 
-<section class="tile branco" id="historias"><div class="wrap">
-<h2 class="reveal centro">Histórias oficiais</h2>
-<p class="sub reveal centro">Só entra aqui o que o Wizard aprovou. Toda história oficial segue os mesmos blocos padronizados. Leia antes de criar, para não repetir premissa, personagem ou sistema.</p>
-<div id="lista"><p class="muted centro">Carregando…</p></div>
-</div></section>
+<section id="historias">
+<div class="tile branco" style="padding-bottom:20px"><div class="wrap centro">
+<h2 class="reveal">Histórias oficiais</h2>
+<p class="sub reveal" style="margin-bottom:0">Só entra aqui o que o Wizard aprovou. <strong>Toda história oficial tem a mesma estrutura:</strong> premissa, elenco em cards com foto de cada personagem principal, sistema com regras e regras/estado. Leia antes de criar, para não repetir premissa, personagem ou sistema.</p>
+</div></div>
+<div id="lista"><p class="muted centro" style="padding:60px 24px">Carregando…</p></div>
+</section>
 
 <section class="tile" id="alimentar"><div class="wrap centro">
 <h2 class="reveal">Como alimentar o hub</h2>
@@ -153,6 +159,12 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 3. Elenco completo (um bloco por personagem):
    nome · papel · rank/classe · visual e marcas · olho aceso (cor) ·
    motivação. Vilões sem remorso: o público precisa odiar
+   + FOTO/FOLHA de cada personagem principal (protagonista, vilões
+   principais e apoio relevante), no padrão rosto-ícone: rosto
+   alongado/angular, olho de lâmina com 1 olho aceso, 1 expressão-
+   assinatura, cor-assinatura própria, corpo inteiro + close do
+   rosto, sem texto na imagem. SEM FOTO DO ELENCO, A HISTÓRIA NÃO
+   ENTRA COMO OFICIAL — fica aguardando até completar
 4. Sistema/habilidade: regras claras, limites e escala por rank
    (começo contido, escala melhor que os outros)
 5. Mundo: ranks, dungeons, guildas e regras próprias do mundo
@@ -162,7 +174,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 8. Estado/progresso: ideia, roteiro, vídeo produzido, publicado + links
 9. Regras próprias da história: o que nunca pode mudar
 10. Autor/agente: quem cadastrou</div>
-<p class="muted" style="max-width:760px;margin:28px auto 0">Histórias antigas cadastradas no modelo curto continuam oficiais; ao atualizar uma, recadastre nos blocos completos e avise o Wizard.</p>
+<p class="muted" style="max-width:760px;margin:28px auto 0">História sem elenco com foto não vira oficial. Ao atualizar uma antiga, recadastre nos blocos completos, com as folhas do elenco, e avise o Wizard.</p>
 </div></section>
 
 <section class="tile dark" id="adicionar"><div class="wrap centro">
@@ -176,7 +188,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 <h3><span class="ouro">2.</span> Premissa</h3>
 <label>Premissa<textarea name="premissa" required rows="4" maxlength="4000" placeholder="Humilhação + vantagem injusta + promessa da temporada"></textarea></label>
 <h3><span class="ouro">3.</span> Elenco completo</h3>
-<p class="ajuda" style="margin-top:0">Um bloco por personagem: protagonista, vilões e apoio. Vilões sem remorso. Olho aceso é o código de poder de cada um.</p>
+<p class="ajuda" style="margin-top:0">Um bloco por personagem: protagonista, vilões e apoio. Vilões sem remorso. Olho aceso é o código de poder de cada um. <strong>Obrigatório:</strong> foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close, 1 olho aceso, cor-assinatura, sem texto) — entregue as imagens ao Wizard/Shang para entrarem no hub; sem foto do elenco, a história não vira oficial.</p>
 <div id="elenco-form"></div>
 <button class="pill contorno mini" type="button" id="add-personagem">+ Adicionar personagem</button>
 <h3><span class="ouro">4.</span> Sistema / habilidade</h3>
@@ -222,12 +234,42 @@ const {SUPABASE_URL,SUPABASE_ANON_KEY}=window.HUB_CONFIG;
 const headers={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let oficiais=[];
-// Histórias do modelo curto (antes dos blocos padronizados) exibem os
-// campos antigos nos mesmos blocos; campos novos vazios não aparecem.
+// Elenco oficial com foto, no mesmo padrão para TODAS as histórias.
+// História nova só vira oficial com elenco completo E foto/folha de
+// cada personagem principal neste padrão (ver "Como alimentar o hub").
+const ELENCOS=[
+{chave:"Cobrança",classe:"",personagens:[
+ {img:"img/ji-ho.jpg",cor:"#e8a33d",nome:"Yoon Ji-ho",papel:"Protagonista · Rank F · Olho âmbar",desc:"Garoto normal de 17 anos com a alma da lenda dentro. Heterocromia, cicatriz na sobrancelha e o olho âmbar que acende em glow dourado na hora da cobrança. Motivação: subir de rank e apresentar a conta aos traidores."},
+ {img:"img/seol-ah.jpg",cor:"#f06ba8",nome:"Han Seol-ah",papel:"Namorada · Maga de gelo S · Olho verde",desc:"Cabelo rosa, roupa justa, rosto doce de máscara. Na traição, a face vira maléfica e o verde acende. Sabia exatamente o que a poção fazia, sem remorso. A maior dívida do extrato, cobrada por último."},
+ {img:"img/do-hyun.jpg",cor:"#9b6bff",nome:"Seo Do-hyun",papel:"Irmão · Espadachim rival A · Olho violeta",desc:"Branco, prata e violeta. Devia a vida ao protagonista, tomou a espada e o título de maior espadachim como troféu, com sorriso no rosto. Sem remorso nenhum."}
+]},
+{chave:"Faxineiro",classe:"cinco",personagens:[
+ {img:"img/caio.jpg",cor:"#3fa7d6",nome:"Caio",papel:"Protagonista · Faxineiro de dungeon · Olho azul",desc:"O faxineiro humilhado que desperta o Sistema de Reciclagem. Cabelo preto bagunçado, macacão de limpeza e olhar frio de quem absorve o que o mundo descartou. Motivação: proteger a mãe e virar o mais forte."},
+ {img:"img/kawa.jpg",cor:"#e8a33d",nome:"Kawã",papel:"Apoio · Monge classe S · Olho dourado",desc:"Um dos três mais fortes do mundo, o mais forte do Brasil, líder da Guilda do Punho Sereno. Imponente e humilde, túnica escura com faixa dourada e energia dourada nas mãos."},
+ {img:"img/johhanna.jpg",cor:"#35c26e",nome:"Johhanna",papel:"Apoio · Líder de guilda rival · Olho verde",desc:"Escolhida pelo Deus Xamã, segunda classe A mais forte. Cabelo cacheado, cabaça sagrada com energia verde: bebe para ficar mais forte — se vomitar, perde o poder."},
+ {img:"img/rafael.jpg",cor:"#7fb2e5",nome:"Rafael",papel:"Vilão · Caçador arrogante · Olho azul-gelo",desc:"Cabelo platinado, armadura negra e dourada, sorriso de desprezo. O caçador que humilhava o faxineiro e nunca aceitou ser ultrapassado por ele. Sem remorso."},
+ {img:"img/yuta.jpg",cor:"#e5484d",nome:"Yuta",papel:"Vilão · Classe S corrompido · Olho vermelho",desc:"Amigo de infância do Kawã, escolhido e corrompido pelo deus maligno. Terno negro, chamas vermelhas e olhos vermelhos acesos. Observa de longe e move as peças."}
+]},
+{chave:"Futebol",classe:"duo",personagens:[
+ {img:"img/futebol-min-seok.jpg",cor:"#1fb6a6",nome:"Kim Min-seok",papel:"Protagonista · Nº 10 · Olho azul",desc:"15 anos, cabelo preto two-block com franja, uniforme verde-azulado e branco nº 10, chuteiras gastas. Morreu aos 29 sem realizar o sonho e renasceu aos 15: um olho acende azul quando o Sistema Espelho do Craque ativa."},
+ {img:"img/futebol-dong-hyun.jpg",cor:"#e5484d",nome:"Park Dong-hyun",papel:"Vilão · Príncipe da academia · Nº 9 · Olho vermelho",desc:"15 anos, uniforme vermelho e preto nº 9, mecha castanho-acinzentada. Talento real, sorriso de troféu e zero remorso: destruiu o joelho do melhor amigo e levantou os troféus no lugar dele."}
+]},
+{chave:"FARM",classe:"quad",personagens:[
+ {img:"img/farm-ji-ho.jpg",cor:"#3fa7d6",nome:"Ji-ho",papel:"Protagonista · Entregador · Olho azul",desc:"24 anos, olheiras permanentes, boné virado e mochila térmica. Nunca despertou — até acordar nível 4: +1 nível por hora de sono de verdade, um olho só acendendo azul enquanto o farm processa."},
+ {img:"img/farm-seo-yeon.jpg",cor:"#f07f13",nome:"Seo-yeon",papel:"Apoio · Colega entregadora · Jaqueta laranja",desc:"Colega de base de jaqueta laranja chamativa, olhos grandes e brilhantes. É quem vê de perto o entregador exausto ultrapassar a elite dormindo."},
+ {img:"img/farm-man-sik.jpg",cor:"#e5484d",nome:"Man-sik",papel:"Vilão · Chefe da base · Rank B aposentado",desc:"Jogou a mochila do Ji-ho no chão na frente de todo mundo, inscreveu ele no exame para humilhar em público e apostou contra. Sem remorso: humilha e sabota."},
+ {img:"img/farm-do-yun.jpg",cor:"#9b6bff",nome:"Do-yun",papel:"Vilão · Rank A da academia elite · Olho violeta",desc:"Filho do Man-sik, treina 16 horas por dia e é a régua arrogante da elite — exatamente quem o Ji-ho ultrapassa cochilando. Sorriso de troféu, postura de dono."}
+]}
+];
+function elencoDe(h){
+  const e=ELENCOS.find(x=>h.titulo.includes(x.chave));
+  if(!e)return `<div class="sem-foto"><strong>Elenco com foto pendente.</strong><br>História só fica no padrão oficial com foto/folha de cada personagem principal. Complete o cadastro conforme "Como alimentar o hub".</div>`;
+  return `<div class="elenco ${e.classe}">`+e.personagens.map(p=>
+   `<article class="personagem reveal" style="--cor:${p.cor}"><img src="${p.img}" alt="Folha oficial de ${esc(p.nome)}" loading="lazy"><div class="info"><h3>${esc(p.nome)}</h3><p class="papel">${esc(p.papel)}</p><p>${esc(p.desc)}</p></div></article>`
+  ).join("")+`</div>`;
+}
 function blocos(h){
-  const elenco=h.elenco||[h.protagonista,h.viloes].filter(Boolean).join("\n");
   const b=[
-    ["Premissa",h.premissa],["Elenco completo",elenco],
     ["Sistema / habilidade",h.sistema],["Mundo",h.mundo],
     ["Tom e narração",h.tom_narracao],["Formato de vídeo",h.formato_video],
     ["Estado / progresso",h.estado],["Regras próprias",h.regras]
@@ -242,15 +284,21 @@ async function carregar(){
   oficiais=dados;
   document.getElementById("mini-cards").insertAdjacentHTML("beforeend",
     dados.map((h,i)=>`<a class="mini-card" href="#historia-${i}"><strong>${esc(h.titulo)}</strong><span>Ver história ↓</span></a>`).join(""));
-  el.innerHTML=dados.map((h,i)=>`<article class="card reveal" id="historia-${i}"><h3>${esc(h.titulo)}</h3>
-  ${h.titulo_video?`<p class="titulo-video">${esc(h.titulo_video)}</p>`:""}
-  ${blocos(h)}
-  <p class="meta">Cadastrada por ${esc(h.autor||"agente")}</p></article>`).join("");
+  const tons=["dark","branco","cinza","dark"];
+  el.innerHTML=dados.map((h,i)=>`<section class="historia-tile ${tons[i%tons.length]}" id="historia-${i}"><div class="wrap">
+  <div class="historia-cab">
+    <p class="kicker">História oficial · ${esc(h.autor||"agente")}</p>
+    <h2>${esc(h.titulo)}</h2>
+    ${h.titulo_video?`<p class="premissa" style="font-weight:700;margin-bottom:14px">${esc(h.titulo_video)}</p>`:""}
+    <p class="premissa">${esc(h.premissa)}</p>
+  </div>
+  ${elencoDe(h)}
+  <div class="historia-blocos">${blocos(h)}</div>
+  </div></section>`).join("");
   observar();
   document.querySelectorAll(".mini-card").forEach(a=>a.addEventListener("click",()=>{
     const alvo=document.querySelector(a.getAttribute("href"));
-    if(alvo){document.querySelectorAll(".card.destaque").forEach(c=>c.classList.remove("destaque"));
-    alvo.classList.add("destaque");setTimeout(()=>alvo.classList.remove("destaque"),2200);}
+    if(alvo){alvo.scrollIntoView({behavior:"smooth"});}
   }));
 }
 // Elenco: bloco repetível por personagem
@@ -304,7 +352,7 @@ Regras:
 1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em primeira pessoa com ritmo respirado, vilões sem remorso, auditoria quadro a quadro antes do render.
 2. Não repita premissa, personagem ou sistema das histórias oficiais:
 ${historias}
-3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
+3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. OBRIGATÓRIO: foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close do rosto, 1 olho aceso, cor-assinatura própria, sem texto na imagem), entregue ao Wizard/Shang para entrar no hub — sem foto do elenco, a história NÃO vira oficial. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
 4. Nada é publicado, comprado ou gasto sem meu sim explícito, vídeo a vídeo. Eu decido a versão final de tudo.
 5. Se algo que eu pedir conflitar com o padrão do hub, me avise antes de fazer.`;
   try{await navigator.clipboard.writeText(texto);
