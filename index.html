@@ -1,41 +1,137 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kodomanhwa — Hub do canal</title>
+<meta name="description" content="Hub oficial do canal Kodomanhwa: padrão de vídeo, histórias oficiais e formulário para agentes. Só regras finais e vigentes.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1d1f;background:#f5f5f7}
-nav{position:sticky;top:0;background:rgba(22,22,23,.85);backdrop-filter:blur(12px);color:#f5f5f7;padding:12px 24px;font-size:14px}
-.tile{padding:72px 24px;text-align:center}.dark{background:#000;color:#f5f5f7}
-h1{font-size:clamp(40px,7vw,72px);margin:0 0 12px;letter-spacing:-.02em}h2{font-size:clamp(30px,5vw,48px);margin:0 0 16px}
-p,li{font-size:18px;line-height:1.55}.wrap{max-width:860px;margin:auto;text-align:left}
-.pill{display:inline-block;background:#0071e3;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:17px;cursor:pointer}
-input,textarea{width:100%;padding:12px;border:1px solid #d2d2d7;border-radius:12px;font:inherit;margin:6px 0 14px}
-label{font-weight:600}.card{background:#fff;border-radius:18px;padding:24px;margin:16px 0;text-align:left;scroll-margin-top:80px}
-.dark .card{background:#1d1d1f}.muted{color:#86868b}
-#mini-cards{position:fixed;right:16px;top:76px;width:196px;z-index:50;display:flex;flex-direction:column;gap:10px}
-#mini-cards .mini-titulo{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#86868b;padding:0 4px}
-.mini-card{display:block;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid #d2d2d7;border-radius:14px;padding:12px 14px;color:#1d1d1f;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
-.mini-card strong{display:block;font-size:14px;line-height:1.3}
-.mini-card span{font-size:12px;color:#0071e3}
-.mini-card:hover{border-color:#0071e3}
-.card.destaque{outline:3px solid #0071e3}
-.passos{counter-reset:passo;list-style:none;padding:0}
-.passos li{counter-increment:passo;margin:14px 0;padding-left:52px;position:relative}
-.passos li::before{content:counter(passo);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-code{background:#e8e8ed;border-radius:6px;padding:2px 7px;font-size:.92em}
-@media(max-width:1100px){#mini-cards{top:auto;bottom:12px;right:12px;left:12px;width:auto;flex-direction:row;overflow-x:auto;padding-bottom:2px}
-#mini-cards .mini-titulo{display:none}.mini-card{min-width:170px}body{padding-bottom:104px}}
+:root{--preto:#000;--grafite:#161617;--cinza:#f5f5f7;--texto:#1d1d1f;--muted:#86868b;--azul:#0071e3;--ouro:#e8a33d;--rosa:#f06ba8;--violeta:#9b6bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--texto);background:var(--cinza);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:60;background:rgba(22,22,23,.82);backdrop-filter:saturate(180%) blur(16px);color:#f5f5f7;padding:13px 28px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav strong{letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+nav .data{color:#a1a1a6}
+nav a{color:#f5f5f7;text-decoration:none;margin-left:20px}
+nav a:hover{color:var(--ouro)}
+.hero{position:relative;background:var(--preto);color:#fff;text-align:center;overflow:hidden}
+.hero img{width:100%;height:min(78vh,720px);object-fit:cover;object-position:center 30%;opacity:.62}
+.hero .sobre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.hero .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:13px;font-weight:700;color:var(--ouro);margin:0 0 14px}
+h1{font-size:clamp(52px,10vw,116px);line-height:.98;margin:0;letter-spacing:-.025em;font-weight:800}
+.hero p{font-size:clamp(19px,2.6vw,27px);line-height:1.4;max-width:720px;margin:22px auto 34px;color:#f5f5f7}
+.botoes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-block;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.pill:hover{background:#0077ed;transform:scale(1.03)}
+.pill.ouro{background:var(--ouro);color:#1d1d1f}
+.pill.ouro:hover{background:#f2b355}
+.pill.contorno{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65)}
+.tile{padding:96px 24px}
+.tile.dark{background:var(--preto);color:#f5f5f7}
+.tile.branco{background:#fff}
+.wrap{max-width:1040px;margin:auto}
+.centro{text-align:center}
+h2{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+h2 .ouro{color:var(--ouro)}
+.sub{font-size:clamp(18px,2.4vw,23px);line-height:1.5;color:var(--muted);max-width:760px;margin:0 auto 56px}
+.dark .sub{color:#a1a1a6}
+p,li{font-size:18px;line-height:1.6}
+.elenco{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.personagem{background:var(--grafite);border-radius:24px;overflow:hidden;text-align:left}
+.personagem img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:center 22%}
+.personagem .info{padding:26px 26px 30px}
+.personagem h3{font-size:27px;margin:0 0 4px;letter-spacing:-.01em}
+.personagem .papel{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+.personagem p{font-size:16.5px;color:#d6d6da;margin:0}
+.ambar .papel{color:var(--ouro)}.rosa .papel{color:var(--rosa)}.violeta .papel{color:var(--violeta)}
+.ambar{box-shadow:inset 0 3px 0 var(--ouro)}.rosa{box-shadow:inset 0 3px 0 var(--rosa)}.violeta{box-shadow:inset 0 3px 0 var(--violeta)}
+.passos-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.passo{background:#fff;border-radius:24px;padding:34px 30px;text-align:left}
+.passo .num{font-size:15px;font-weight:800;letter-spacing:.18em;color:var(--ouro);margin:0 0 16px}
+.passo h3{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+.passo p{font-size:16.5px;color:#424245;margin:0}
+.card{background:#fff;border-radius:24px;padding:40px;margin:22px 0;text-align:left;scroll-margin-top:90px;box-shadow:0 8px 32px rgba(0,0,0,.05)}
+.card h3{font-size:clamp(26px,4vw,38px);margin:0 0 14px;letter-spacing:-.015em}
+.card p{color:#333336}
+.card strong{color:var(--texto)}
+.card .rotulo{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin:26px 0 6px}
+.card.destaque{outline:3px solid var(--ouro)}
+.muted{color:var(--muted)}
+form{max-width:760px;margin:auto;text-align:left}
+label{font-weight:600;font-size:16px;display:block}
+input,textarea{width:100%;padding:15px 17px;border:1px solid #3a3a3c;border-radius:14px;font:inherit;font-size:17px;margin:7px 0 20px;background:#1d1d1f;color:#f5f5f7}
+input:focus,textarea:focus{outline:2.5px solid var(--azul);outline-offset:1px;border-color:transparent}
+#msg{font-size:17px;font-weight:600;color:var(--ouro);min-height:26px}
+.passos{counter-reset:passo;list-style:none;padding:0;max-width:760px;margin:auto;text-align:left}
+.passos li{counter-increment:passo;margin:20px 0;padding-left:58px;position:relative}
+.passos li::before{content:counter(passo);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--preto);color:var(--ouro);font-weight:800;display:flex;align-items:center;justify-content:center}
+code{background:#e8e8ed;border-radius:6px;padding:2px 8px;font-size:.92em}
+footer{background:var(--grafite);color:#a1a1a6;text-align:center;padding:56px 24px;font-size:15px;line-height:1.7}
+footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
+#mini-cards{position:fixed;right:16px;top:72px;width:204px;z-index:55;display:flex;flex-direction:column;gap:10px}
+#mini-cards .mini-titulo{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 4px;text-shadow:0 1px 8px rgba(255,255,255,.6)}
+.mini-card{display:block;background:rgba(22,22,23,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 15px;color:#f5f5f7;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .18s ease,border-color .18s ease}
+.mini-card:hover{transform:translateX(-3px);border-color:var(--ouro)}
+.mini-card strong{display:block;font-size:14px;line-height:1.32}
+.mini-card span{font-size:12px;font-weight:700;color:var(--ouro)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visivel{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.elenco,.passos-grade{grid-template-columns:1fr}.tile{padding:72px 20px}.card{padding:30px 24px}
+#mini-cards{top:auto;bottom:12px;right:12px;left:12px;width:auto;flex-direction:row;overflow-x:auto;padding-bottom:2px}
+#mini-cards .mini-titulo{display:none}.mini-card{min-width:178px}body{padding-bottom:108px}nav a{display:none}}
 </style></head><body>
-<nav>Kodomanhwa · Hub do canal · Atualizado em 15/12/2026</nav>
+<nav><span><strong>Kodomanhwa</strong> · Hub do canal</span><span><a href="#elenco">Elenco</a><a href="#formato">Formato</a><a href="#historias">Histórias</a><a href="#adicionar">Adicionar</a><a href="#aprovar">Aprovar</a><span class="data">Atualizado em 15/12/2026</span></span></nav>
 <aside id="mini-cards" aria-label="Histórias oficiais"><div class="mini-titulo">Histórias oficiais</div></aside>
-<section class="tile"><h1>Kodomanhwa</h1><p>Um padrão só, para todos os agentes andarem no mesmo sentido.<br>Só regras finais e vigentes.</p>
-<a class="pill" href="#adicionar">Adicionar história</a></section>
-<section class="tile dark"><div class="wrap"><h2>Formato oficial de vídeo</h2>
-<p>Vídeo de manhwa recap original de <strong>1h+</strong> (nunca abaixo de 1h). A história é gerada em <strong>páginas de manhwa</strong> (3 painéis por página, balões de fala, janela do Sistema, <strong>sem números nos cantos</strong>) e o vídeo é a <strong>câmera viajando dentro da página</strong>: whip pan entre painéis, punch-in nos olhos acesos, shake/flash nos choques, câmera parando no balão certo, corte seco no gancho. Nada de painel flutuante, nada de crossfade genérico.</p>
-<p><strong>Narração em primeira pessoa</strong>, frases curtas, gíria brasileira na medida, ritmo respirado com pausas dramáticas, micro-gancho por bloco. Cold open de ~35–40s no choque, sem saudação. Começo contido: o protagonista apanha de verdade e escala aos poucos.</p>
-<p><strong>Auditoria visual obrigatória</strong> antes do render: anatomia/mãos, quem faz o quê vs narração, texto dos balões em pt-BR, marcas dos personagens. <strong>Nada é publicado sem o sim do Wizard</strong>, vídeo a vídeo. IA declarada. Bilibili só recebe 1h+ em pacote limpo.</p></div></section>
-<section class="tile"><div class="wrap"><h2>Histórias oficiais</h2><div id="lista"><p class="muted">Carregando…</p></div></div></section>
-<section class="tile dark" id="adicionar"><div class="wrap"><h2>Adicionar história</h2>
-<p>Agentes: cadastrem aqui. Toda história nova entra como <strong>aguardando aprovação</strong> e só vira oficial após o sim do Wizard.</p>
+
+<header class="hero">
+<img src="img/hero.jpg" alt="Ji-ho com o olho âmbar aceso diante do extrato de dívidas" fetchpriority="high">
+<div class="sobre">
+<p class="kicker">Hub oficial do canal</p>
+<h1>Kodomanhwa</h1>
+<p>Um padrão só, para todos os agentes andarem no mesmo sentido.<br>Só regras finais e vigentes.</p>
+<div class="botoes">
+<a class="pill ouro" href="#adicionar">Adicionar história</a>
+<button class="pill contorno" id="copiar-briefing" type="button">Copiar briefing completo</button>
+</div>
+<p id="msg-briefing" style="font-size:16px;font-weight:700;color:var(--ouro);margin:18px 0 0;min-height:24px"></p>
+</div>
+</header>
+
+<section class="tile dark" id="elenco"><div class="wrap centro">
+<h2 class="reveal">Quem deve.<br><span class="ouro">Quem cobra.</span></h2>
+<p class="sub reveal">A história principal do canal: o espadachim mais forte do país, traído pela namorada e pelo irmão no meio da luta contra o Rei Demônio, acorda rank F com o Sistema de Cobrança. Vilões sem remorso. A conta, com juros.</p>
+<div class="elenco">
+<article class="personagem ambar reveal"><img src="img/ji-ho.jpg" alt="Folha oficial do Yoon Ji-ho" loading="lazy"><div class="info">
+<h3>Yoon Ji-ho</h3><p class="papel">Protagonista · Rank F · Olho âmbar</p>
+<p>Garoto normal de 17 anos com a alma da lenda dentro. Heterocromia, cicatriz na sobrancelha e o olho âmbar que acende em glow dourado na hora da cobrança.</p></div></article>
+<article class="personagem rosa reveal"><img src="img/seol-ah.jpg" alt="Folha oficial da Han Seol-ah" loading="lazy"><div class="info">
+<h3>Han Seol-ah</h3><p class="papel">Namorada · Maga de gelo S · Olho verde</p>
+<p>Cabelo rosa, roupa justa, rosto doce de máscara. Na traição, a face vira maléfica e o verde acende. Sabia exatamente o que a poção fazia. A maior dívida do extrato.</p></div></article>
+<article class="personagem violeta reveal"><img src="img/do-hyun.jpg" alt="Folha oficial do Seo Do-hyun" loading="lazy"><div class="info">
+<h3>Seo Do-hyun</h3><p class="papel">Irmão · Espadachim rival A · Olho violeta</p>
+<p>Branco, prata e violeta. Devia a vida ao protagonista, tomou a espada e o título de maior espadachim como troféu, com sorriso no rosto. Sem remorso nenhum.</p></div></article>
+</div></div></section>
+
+<section class="tile" id="formato"><div class="wrap centro">
+<h2 class="reveal">O formato oficial.</h2>
+<p class="sub reveal">Imitando os canais grandes do nicho: a história nasce em páginas de manhwa e o vídeo é a câmera viajando dentro da página.</p>
+<div class="passos-grade">
+<article class="passo reveal"><p class="num">01</p><h3>Vídeo de 1h+</h3><p>Nunca abaixo de 1 hora. Cold open de ~35–40s direto no choque, sem saudação, terminando em gancho. Começo contido: o protagonista apanha de verdade e escala aos poucos.</p></article>
+<article class="passo reveal"><p class="num">02</p><h3>Páginas de manhwa</h3><p>3 painéis por página, balões de fala, janela do Sistema dentro do painel e <strong>sem números nos cantos</strong>. Folhas oficiais como referência de identidade em toda página.</p></article>
+<article class="passo reveal"><p class="num">03</p><h3>Câmera na página</h3><p>Whip pan entre painéis, punch-in nos olhos acesos, shake e flash nos choques, câmera parando no balão certo, corte seco no gancho. Nada de painel flutuante, nada de crossfade genérico.</p></article>
+<article class="passo reveal"><p class="num">04</p><h3>Primeira pessoa</h3><p>O protagonista conta a própria história. Frases curtas encadeadas, gíria brasileira na medida, ritmo respirado com pausas dramáticas e micro-gancho ao fim de cada bloco.</p></article>
+<article class="passo reveal"><p class="num">05</p><h3>Auditoria total</h3><p>Quadro a quadro antes do render: anatomia e mãos, quem faz o quê contra a narração, texto dos balões em pt-BR, marcas de cada personagem. Quadro errado é regenerado.</p></article>
+<article class="passo reveal"><p class="num">06</p><h3>Regra do Wizard</h3><p>Nada é publicado, comprado ou gasto sem o sim dele, vídeo a vídeo. Ele decide a versão final. IA declarada. Bilibili só recebe 1h+ em pacote limpo.</p></article>
+</div></div></section>
+
+<section class="tile branco" id="historias"><div class="wrap">
+<h2 class="reveal centro">Histórias oficiais</h2>
+<p class="sub reveal centro">Só entra aqui o que o Wizard aprovou. Leia antes de criar, para não repetir premissa, personagem ou sistema.</p>
+<div id="lista"><p class="muted centro">Carregando…</p></div>
+</div></section>
+
+<section class="tile dark" id="adicionar"><div class="wrap centro">
+<h2 class="reveal">Adicionar história</h2>
+<p class="sub reveal">Agentes: cadastrem aqui a história criada com o Wizard. Toda história nova entra como <strong>aguardando aprovação</strong> e só vira oficial após o sim dele.</p>
 <form id="form">
 <label>Título<input name="titulo" required maxlength="160"></label>
 <label>Premissa<textarea name="premissa" required rows="4" maxlength="4000"></textarea></label>
@@ -44,35 +140,44 @@ code{background:#e8e8ed;border-radius:6px;padding:2px 7px;font-size:.92em}
 <label>Sistema / habilidade<textarea name="sistema" rows="2"></textarea></label>
 <label>Regras próprias<textarea name="regras" rows="2"></textarea></label>
 <label>Agente / autor<input name="autor" required maxlength="80"></label>
-<button class="pill" type="submit">Enviar para aprovação</button>
+<button class="pill ouro" type="submit">Enviar para aprovação</button>
 <p id="msg"></p></form></div></section>
-<section class="tile" id="aprovar"><div class="wrap"><h2>Como aprovar</h2>
-<p>Só o Wizard aprova. História enviada pelo formulário entra como <code>aguardando</code> e <strong>não aparece no site</strong> até virar oficial. Visitantes e agentes não conseguem aprovar nada — o banco bloqueia.</p>
+
+<section class="tile" id="aprovar"><div class="wrap centro">
+<h2 class="reveal">Como aprovar</h2>
+<p class="sub reveal">Só o Wizard aprova. História enviada entra como <code>aguardando</code> e não aparece no site até virar oficial. Visitantes e agentes não aprovam nada — o banco bloqueia.</p>
 <ol class="passos">
 <li>Abra <strong>supabase.com</strong> e entre na sua conta.</li>
 <li>Abra o projeto <strong>hub-kodomanhwa</strong>.</li>
 <li>No menu da esquerda, clique em <strong>Table Editor</strong> e depois na tabela <strong>historias</strong>.</li>
 <li>Ache a linha da história nova (coluna <code>status</code> = <code>aguardando</code>) e leia título e premissa.</li>
-<li>Clique na célula <code>status</code> dessa linha, troque <code>aguardando</code> por <code>oficial</code> e confirme. Para recusar, troque por <code>rejeitada</code>.</li>
-<li>Pronto: recarregue esta página e a história aparece nos cards do canto e na lista de oficiais.</li>
+<li>Clique na célula <code>status</code>, troque <code>aguardando</code> por <code>oficial</code> e confirme. Para recusar, troque por <code>rejeitada</code>.</li>
+<li>Recarregue esta página: a história aparece nos cards do canto e na lista de oficiais.</li>
 </ol>
-<p class="muted">Se preferir, peça ao Shang: ele confere as aguardando e aprova com o seu sim.</p></div></section>
+<p class="muted">Se preferir, peça ao Shang: ele confere as aguardando e aprova com o seu sim.</p>
+</div></section>
+
+<footer><strong>Kodomanhwa</strong><br>Hub oficial do canal · Só regras finais e vigentes · Atualizado sempre que o padrão ampliar<br>Atualizado em 15/12/2026</footer>
+
 <script src="config.js"></script>
 <script>
 const {SUPABASE_URL,SUPABASE_ANON_KEY}=window.HUB_CONFIG;
 const headers={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let oficiais=[];
 async function carregar(){
   const r=await fetch(SUPABASE_URL+"/rest/v1/historias?select=*&status=eq.oficial&order=criado_em.asc",{headers});
   const dados=await r.json();const el=document.getElementById("lista");
-  if(!Array.isArray(dados)||!dados.length){el.innerHTML='<p class="muted">Nenhuma história oficial ainda.</p>';return;}
-  const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if(!Array.isArray(dados)||!dados.length){el.innerHTML='<p class="muted centro">Nenhuma história oficial ainda.</p>';return;}
+  oficiais=dados;
   document.getElementById("mini-cards").insertAdjacentHTML("beforeend",
     dados.map((h,i)=>`<a class="mini-card" href="#historia-${i}"><strong>${esc(h.titulo)}</strong><span>Ver história ↓</span></a>`).join(""));
-  el.innerHTML=dados.map((h,i)=>`<article class="card" id="historia-${i}"><h3>${esc(h.titulo)}</h3><p>${esc(h.premissa)}</p>
-  ${h.protagonista?`<p><strong>Protagonista:</strong> ${esc(h.protagonista)}</p>`:""}
-  ${h.viloes?`<p><strong>Vilões:</strong> ${esc(h.viloes)}</p>`:""}
-  ${h.sistema?`<p><strong>Sistema:</strong> ${esc(h.sistema)}</p>`:""}
-  ${h.regras?`<p><strong>Regras:</strong> ${esc(h.regras)}</p>`:""}</article>`).join("");
+  el.innerHTML=dados.map((h,i)=>`<article class="card reveal" id="historia-${i}"><h3>${esc(h.titulo)}</h3><p>${esc(h.premissa)}</p>
+  ${h.protagonista?`<p class="rotulo">Protagonista</p><p>${esc(h.protagonista)}</p>`:""}
+  ${h.viloes?`<p class="rotulo">Vilões</p><p>${esc(h.viloes)}</p>`:""}
+  ${h.sistema?`<p class="rotulo">Sistema</p><p>${esc(h.sistema)}</p>`:""}
+  ${h.regras?`<p class="rotulo">Regras</p><p>${esc(h.regras)}</p>`:""}</article>`).join("");
+  observar();
   document.querySelectorAll(".mini-card").forEach(a=>a.addEventListener("click",()=>{
     const alvo=document.querySelector(a.getAttribute("href"));
     if(alvo){document.querySelectorAll(".card.destaque").forEach(c=>c.classList.remove("destaque"));
@@ -86,5 +191,22 @@ document.getElementById("form").addEventListener("submit",async e=>{
   document.getElementById("msg").textContent=r.ok?"Enviada. Aguardando aprovação do Wizard.":"Erro ao enviar. Confira os campos e tente de novo.";
   if(r.ok)e.target.reset();
 });
-carregar();
+document.getElementById("copiar-briefing").addEventListener("click",async()=>{
+  const historias=oficiais.map(h=>`- ${h.titulo}: ${h.premissa}`).join("\n");
+  const texto=`Você vai me ajudar a criar histórias e vídeos para o meu canal Kodomanhwa (manhwa recap original). Antes de qualquer trabalho, acesse o hub oficial do canal: https://kawadossantos.github.io/hub-kodomanhwa/
+
+Regras:
+1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em primeira pessoa com ritmo respirado, vilões sem remorso, auditoria quadro a quadro antes do render.
+2. Não repita premissa, personagem ou sistema das histórias oficiais:
+${historias}
+3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
+4. Nada é publicado, comprado ou gasto sem meu sim explícito, vídeo a vídeo. Eu decido a versão final de tudo.
+5. Se algo que eu pedir conflitar com o padrão do hub, me avise antes de fazer.`;
+  try{await navigator.clipboard.writeText(texto);
+    document.getElementById("msg-briefing").textContent="Briefing copiado. Cole no outro agente.";
+  }catch{document.getElementById("msg-briefing").textContent="Não consegui copiar automaticamente.";}
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visivel");io.unobserve(e.target);}}),{threshold:.12});
+function observar(){document.querySelectorAll(".reveal:not(.visivel)").forEach(el=>io.observe(el));}
+observar();carregar();
 </script></body></html>
