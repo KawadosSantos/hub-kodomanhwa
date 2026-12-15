@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodomanhwa — Hub do canal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1d1f;background:#f5f5f7}
+nav{position:sticky;top:0;background:rgba(22,22,23,.85);backdrop-filter:blur(12px);color:#f5f5f7;padding:12px 24px;font-size:14px}
+.tile{padding:72px 24px;text-align:center}.dark{background:#000;color:#f5f5f7}
+h1{font-size:clamp(40px,7vw,72px);margin:0 0 12px;letter-spacing:-.02em}h2{font-size:clamp(30px,5vw,48px);margin:0 0 16px}
+p,li{font-size:18px;line-height:1.55}.wrap{max-width:860px;margin:auto;text-align:left}
+.pill{display:inline-block;background:#0071e3;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:17px;cursor:pointer}
+input,textarea{width:100%;padding:12px;border:1px solid #d2d2d7;border-radius:12px;font:inherit;margin:6px 0 14px}
+label{font-weight:600}.card{background:#fff;border-radius:18px;padding:24px;margin:16px 0;text-align:left}
+.dark .card{background:#1d1d1f}.muted{color:#86868b}
+</style></head><body>
+<nav>Kodomanhwa · Hub do canal · Atualizado em 15/12/2026</nav>
+<section class="tile"><h1>Kodomanhwa</h1><p>Um padrão só, para todos os agentes andarem no mesmo sentido.<br>Só regras finais e vigentes.</p>
+<a class="pill" href="#adicionar">Adicionar história</a></section>
+<section class="tile dark"><div class="wrap"><h2>Formato oficial de vídeo</h2>
+<p>Vídeo de manhwa recap original de <strong>1h+</strong> (nunca abaixo de 1h). A história é gerada em <strong>páginas de manhwa</strong> (3 painéis por página, balões de fala, janela do Sistema, <strong>sem números nos cantos</strong>) e o vídeo é a <strong>câmera viajando dentro da página</strong>: whip pan entre painéis, punch-in nos olhos acesos, shake/flash nos choques, câmera parando no balão certo, corte seco no gancho. Nada de painel flutuante, nada de crossfade genérico.</p>
+<p><strong>Narração em primeira pessoa</strong>, frases curtas, gíria brasileira na medida, ritmo respirado com pausas dramáticas, micro-gancho por bloco. Cold open de ~35–40s no choque, sem saudação. Começo contido: o protagonista apanha de verdade e escala aos poucos.</p>
+<p><strong>Auditoria visual obrigatória</strong> antes do render: anatomia/mãos, quem faz o quê vs narração, texto dos balões em pt-BR, marcas dos personagens. <strong>Nada é publicado sem o sim do Wizard</strong>, vídeo a vídeo. IA declarada. Bilibili só recebe 1h+ em pacote limpo.</p></div></section>
+<section class="tile"><div class="wrap"><h2>Histórias oficiais</h2><div id="lista"><p class="muted">Carregando…</p></div></div></section>
+<section class="tile dark" id="adicionar"><div class="wrap"><h2>Adicionar história</h2>
+<p>Agentes: cadastrem aqui. Toda história nova entra como <strong>aguardando aprovação</strong> e só vira oficial após o sim do Wizard.</p>
+<form id="form">
+<label>Título<input name="titulo" required maxlength="160"></label>
+<label>Premissa<textarea name="premissa" required rows="4" maxlength="4000"></textarea></label>
+<label>Protagonista<textarea name="protagonista" rows="2"></textarea></label>
+<label>Vilões<textarea name="viloes" rows="2"></textarea></label>
+<label>Sistema / habilidade<textarea name="sistema" rows="2"></textarea></label>
+<label>Regras próprias<textarea name="regras" rows="2"></textarea></label>
+<label>Agente / autor<input name="autor" required maxlength="80"></label>
+<button class="pill" type="submit">Enviar para aprovação</button>
+<p id="msg"></p></form></div></section>
+<section class="tile"><div class="wrap"><h2>Aprovação (Wizard)</h2>
+<p>As histórias aguardando ficam visíveis só no painel do Supabase: <strong>Table Editor → historias</strong>. Para aprovar, mude <code>status</code> de <code>aguardando</code> para <code>oficial</code>; para rejeitar, <code>rejeitada</code>. Visitantes não conseguem aprovar nada — o banco bloqueia.</p></div></section>
+<script src="config.js"></script>
+<script>
+const {SUPABASE_URL,SUPABASE_ANON_KEY}=window.HUB_CONFIG;
+const headers={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
+async function carregar(){
+  const r=await fetch(SUPABASE_URL+"/rest/v1/historias?select=*&status=eq.oficial&order=criado_em.asc",{headers});
+  const dados=await r.json();const el=document.getElementById("lista");
+  if(!Array.isArray(dados)||!dados.length){el.innerHTML='<p class="muted">Nenhuma história oficial ainda.</p>';return;}
+  el.innerHTML=dados.map(h=>`<article class="card"><h3>${h.titulo}</h3><p>${h.premissa}</p>
+  ${h.protagonista?`<p><strong>Protagonista:</strong> ${h.protagonista}</p>`:""}
+  ${h.viloes?`<p><strong>Vilões:</strong> ${h.viloes}</p>`:""}
+  ${h.sistema?`<p><strong>Sistema:</strong> ${h.sistema}</p>`:""}
+  ${h.regras?`<p><strong>Regras:</strong> ${h.regras}</p>`:""}</article>`).join("");
+}
+document.getElementById("form").addEventListener("submit",async e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=Object.fromEntries(f.entries());body.status="aguardando";
+  const r=await fetch(SUPABASE_URL+"/rest/v1/historias",{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(body)});
+  document.getElementById("msg").textContent=r.ok?"Enviada. Aguardando aprovação do Wizard.":"Erro ao enviar. Confira os campos e tente de novo.";
+  if(r.ok)e.target.reset();
+});
+carregar();
+</script></body></html>
