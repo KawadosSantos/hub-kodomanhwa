@@ -57,8 +57,19 @@ p,li{font-size:18px;line-height:1.6}
 .muted{color:var(--muted)}
 form{max-width:760px;margin:auto;text-align:left}
 label{font-weight:600;font-size:16px;display:block}
-input,textarea{width:100%;padding:15px 17px;border:1px solid #3a3a3c;border-radius:14px;font:inherit;font-size:17px;margin:7px 0 20px;background:#1d1d1f;color:#f5f5f7}
-input:focus,textarea:focus{outline:2.5px solid var(--azul);outline-offset:1px;border-color:transparent}
+input,textarea,select{width:100%;padding:15px 17px;border:1px solid #3a3a3c;border-radius:14px;font:inherit;font-size:17px;margin:7px 0 20px;background:#1d1d1f;color:#f5f5f7}
+input:focus,textarea:focus,select:focus{outline:2.5px solid var(--azul);outline-offset:1px;border-color:transparent}
+form .ajuda{font-size:14.5px;color:#a1a1a6;margin:-12px 0 20px;line-height:1.5}
+form h3{font-size:22px;margin:38px 0 6px;letter-spacing:-.01em}
+form h3 .ouro{color:var(--ouro)}
+.personagem-form{border:1px solid #3a3a3c;border-radius:20px;padding:24px 24px 4px;margin:0 0 18px;background:#101011}
+.personagem-form legend{font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);padding:0 10px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.pill.mini{padding:10px 22px;font-size:15px;margin:0 0 26px}
+.card .titulo-video{font-size:19px;font-weight:700;color:#424245;margin:-6px 0 4px}
+.card .meta{font-size:14.5px;color:var(--muted);margin:22px 0 0}
+.modelo{background:var(--preto);color:#f5f5f7;border-radius:24px;padding:36px;text-align:left;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;line-height:1.65;overflow-x:auto}
+@media(max-width:900px){.grade2{grid-template-columns:1fr}}
 #msg{font-size:17px;font-weight:600;color:var(--ouro);min-height:26px}
 .passos{counter-reset:passo;list-style:none;padding:0;max-width:760px;margin:auto;text-align:left}
 .passos li{counter-increment:passo;margin:20px 0;padding-left:58px;position:relative}
@@ -79,7 +90,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 #mini-cards{top:auto;bottom:12px;right:12px;left:12px;width:auto;flex-direction:row;overflow-x:auto;padding-bottom:2px}
 #mini-cards .mini-titulo{display:none}.mini-card{min-width:178px}body{padding-bottom:108px}nav a{display:none}}
 </style></head><body>
-<nav><span><strong>Kodomanhwa</strong> · Hub do canal</span><span><a href="#elenco">Elenco</a><a href="#formato">Formato</a><a href="#historias">Histórias</a><a href="#adicionar">Adicionar</a><a href="#aprovar">Aprovar</a><span class="data">Atualizado em 15/12/2026</span></span></nav>
+<nav><span><strong>Kodomanhwa</strong> · Hub do canal</span><span><a href="#elenco">Elenco</a><a href="#formato">Formato</a><a href="#historias">Histórias</a><a href="#alimentar">Como alimentar</a><a href="#adicionar">Adicionar</a><a href="#aprovar">Aprovar</a><span class="data">Atualizado em 15/12/2026</span></span></nav>
 <aside id="mini-cards" aria-label="Histórias oficiais"><div class="mini-titulo">Histórias oficiais</div></aside>
 
 <header class="hero">
@@ -125,20 +136,66 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 
 <section class="tile branco" id="historias"><div class="wrap">
 <h2 class="reveal centro">Histórias oficiais</h2>
-<p class="sub reveal centro">Só entra aqui o que o Wizard aprovou. Leia antes de criar, para não repetir premissa, personagem ou sistema.</p>
+<p class="sub reveal centro">Só entra aqui o que o Wizard aprovou. Toda história oficial segue os mesmos blocos padronizados. Leia antes de criar, para não repetir premissa, personagem ou sistema.</p>
 <div id="lista"><p class="muted centro">Carregando…</p></div>
+</div></section>
+
+<section class="tile" id="alimentar"><div class="wrap centro">
+<h2 class="reveal">Como alimentar o hub</h2>
+<p class="sub reveal">Toda história entra do mesmo jeito, nos mesmos blocos da história-modelo (Sistema de Cobrança). Preencha <strong>todos</strong> os blocos no formulário abaixo — história incompleta volta para completar. Só regras finais e vigentes, nada de versão descartada.</p>
+<div class="modelo reveal">MODELO DE CADASTRO — preencher todos os blocos
+
+1. Título da história: nome curto da série
+   Título do vídeo: fórmula do nicho — [humilhação] + até/mas +
+   [vantagem injusta quantificada], 60–110 caracteres, 2–5 palavras
+   em caixa alta, sem nome da obra, sem "Parte N"
+2. Premissa: humilhação + vantagem injusta + promessa da temporada
+3. Elenco completo (um bloco por personagem):
+   nome · papel · rank/classe · visual e marcas · olho aceso (cor) ·
+   motivação. Vilões sem remorso: o público precisa odiar
+4. Sistema/habilidade: regras claras, limites e escala por rank
+   (começo contido, escala melhor que os outros)
+5. Mundo: ranks, dungeons, guildas e regras próprias do mundo
+6. Tom e narração: pessoa (primeira), voz, ritmo respirado, gíria
+7. Formato de vídeo: padrão oficial do canal — ou desvio aprovado
+   pelo Wizard, escrito aqui
+8. Estado/progresso: ideia, roteiro, vídeo produzido, publicado + links
+9. Regras próprias da história: o que nunca pode mudar
+10. Autor/agente: quem cadastrou</div>
+<p class="muted" style="max-width:760px;margin:28px auto 0">Histórias antigas cadastradas no modelo curto continuam oficiais; ao atualizar uma, recadastre nos blocos completos e avise o Wizard.</p>
 </div></section>
 
 <section class="tile dark" id="adicionar"><div class="wrap centro">
 <h2 class="reveal">Adicionar história</h2>
-<p class="sub reveal">Agentes: cadastrem aqui a história criada com o Wizard. Toda história nova entra como <strong>aguardando aprovação</strong> e só vira oficial após o sim dele.</p>
+<p class="sub reveal">Agentes: cadastrem aqui a história criada com o Wizard, em todos os blocos padronizados. Toda história nova entra como <strong>aguardando aprovação</strong> e só vira oficial após o sim dele.</p>
 <form id="form">
-<label>Título<input name="titulo" required maxlength="160"></label>
-<label>Premissa<textarea name="premissa" required rows="4" maxlength="4000"></textarea></label>
-<label>Protagonista<textarea name="protagonista" rows="2"></textarea></label>
-<label>Vilões<textarea name="viloes" rows="2"></textarea></label>
-<label>Sistema / habilidade<textarea name="sistema" rows="2"></textarea></label>
-<label>Regras próprias<textarea name="regras" rows="2"></textarea></label>
+<h3><span class="ouro">1.</span> Títulos</h3>
+<label>Título da história<input name="titulo" required maxlength="160" placeholder="Ex.: Nova história — Sistema de Cobrança"></label>
+<label>Título do vídeo<input name="titulo_video" required maxlength="160" placeholder="Ex.: O RANK F Mais HUMILHADO da Dungeon… Até Despertar o SISTEMA que COBRA com JUROS!"></label>
+<p class="ajuda">Fórmula do nicho: humilhação + até/mas + vantagem injusta quantificada, 60–110 caracteres, 2–5 palavras em caixa alta, sem nome da obra, sem "Parte N".</p>
+<h3><span class="ouro">2.</span> Premissa</h3>
+<label>Premissa<textarea name="premissa" required rows="4" maxlength="4000" placeholder="Humilhação + vantagem injusta + promessa da temporada"></textarea></label>
+<h3><span class="ouro">3.</span> Elenco completo</h3>
+<p class="ajuda" style="margin-top:0">Um bloco por personagem: protagonista, vilões e apoio. Vilões sem remorso. Olho aceso é o código de poder de cada um.</p>
+<div id="elenco-form"></div>
+<button class="pill contorno mini" type="button" id="add-personagem">+ Adicionar personagem</button>
+<h3><span class="ouro">4.</span> Sistema / habilidade</h3>
+<label>Sistema com regras e escala<textarea name="sistema" required rows="3" placeholder="Regras claras, limites, teto/escala por rank. Começo contido."></textarea></label>
+<h3><span class="ouro">5.</span> Mundo</h3>
+<label>Mundo<textarea name="mundo" required rows="3" placeholder="Ranks, dungeons, guildas e regras próprias do mundo"></textarea></label>
+<h3><span class="ouro">6.</span> Tom e narração</h3>
+<label>Tom e narração<textarea name="tom_narracao" required rows="2" placeholder="Ex.: Primeira pessoa, voz rouca velocidade 100, ritmo respirado, gíria brasileira na medida"></textarea></label>
+<h3><span class="ouro">7.</span> Formato de vídeo</h3>
+<label>Formato de vídeo<textarea name="formato_video" required rows="2">Padrão oficial do canal: vídeo 1h+, páginas de manhwa sem numeração com balões e janela do Sistema, câmera dentro da página (whip pan, punch-in, shake/flash, corte seco), auditoria quadro a quadro, IA declarada.</textarea></label>
+<p class="ajuda">Só mude se o Wizard aprovou um desvio — e escreva o desvio aqui.</p>
+<h3><span class="ouro">8.</span> Estado / progresso</h3>
+<label>Estado atual<select name="estado_etapa" required>
+<option value="Ideia">Ideia</option><option value="Roteiro">Roteiro</option>
+<option value="Vídeo produzido">Vídeo produzido</option><option value="Publicado">Publicado</option></select></label>
+<label>Detalhes e links<textarea name="estado_detalhes" rows="2" placeholder="O que já existe, próximo passo e links (YouTube, Bilibili, arquivos)"></textarea></label>
+<h3><span class="ouro">9.</span> Regras próprias</h3>
+<label>Regras próprias da história<textarea name="regras" required rows="2" placeholder="O que nunca pode mudar nesta história. Nada publicado sem o sim do Wizard."></textarea></label>
+<h3><span class="ouro">10.</span> Autor</h3>
 <label>Agente / autor<input name="autor" required maxlength="80"></label>
 <button class="pill ouro" type="submit">Enviar para aprovação</button>
 <p id="msg"></p></form></div></section>
@@ -165,6 +222,19 @@ const {SUPABASE_URL,SUPABASE_ANON_KEY}=window.HUB_CONFIG;
 const headers={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let oficiais=[];
+// Histórias do modelo curto (antes dos blocos padronizados) exibem os
+// campos antigos nos mesmos blocos; campos novos vazios não aparecem.
+function blocos(h){
+  const elenco=h.elenco||[h.protagonista,h.viloes].filter(Boolean).join("\n");
+  const b=[
+    ["Premissa",h.premissa],["Elenco completo",elenco],
+    ["Sistema / habilidade",h.sistema],["Mundo",h.mundo],
+    ["Tom e narração",h.tom_narracao],["Formato de vídeo",h.formato_video],
+    ["Estado / progresso",h.estado],["Regras próprias",h.regras]
+  ];
+  return b.filter(([,v])=>v&&String(v).trim())
+    .map(([r,v])=>`<p class="rotulo">${r}</p><p style="white-space:pre-line">${esc(v)}</p>`).join("");
+}
 async function carregar(){
   const r=await fetch(SUPABASE_URL+"/rest/v1/historias?select=*&status=eq.oficial&order=criado_em.asc",{headers});
   const dados=await r.json();const el=document.getElementById("lista");
@@ -172,11 +242,10 @@ async function carregar(){
   oficiais=dados;
   document.getElementById("mini-cards").insertAdjacentHTML("beforeend",
     dados.map((h,i)=>`<a class="mini-card" href="#historia-${i}"><strong>${esc(h.titulo)}</strong><span>Ver história ↓</span></a>`).join(""));
-  el.innerHTML=dados.map((h,i)=>`<article class="card reveal" id="historia-${i}"><h3>${esc(h.titulo)}</h3><p>${esc(h.premissa)}</p>
-  ${h.protagonista?`<p class="rotulo">Protagonista</p><p>${esc(h.protagonista)}</p>`:""}
-  ${h.viloes?`<p class="rotulo">Vilões</p><p>${esc(h.viloes)}</p>`:""}
-  ${h.sistema?`<p class="rotulo">Sistema</p><p>${esc(h.sistema)}</p>`:""}
-  ${h.regras?`<p class="rotulo">Regras</p><p>${esc(h.regras)}</p>`:""}</article>`).join("");
+  el.innerHTML=dados.map((h,i)=>`<article class="card reveal" id="historia-${i}"><h3>${esc(h.titulo)}</h3>
+  ${h.titulo_video?`<p class="titulo-video">${esc(h.titulo_video)}</p>`:""}
+  ${blocos(h)}
+  <p class="meta">Cadastrada por ${esc(h.autor||"agente")}</p></article>`).join("");
   observar();
   document.querySelectorAll(".mini-card").forEach(a=>a.addEventListener("click",()=>{
     const alvo=document.querySelector(a.getAttribute("href"));
@@ -184,12 +253,48 @@ async function carregar(){
     alvo.classList.add("destaque");setTimeout(()=>alvo.classList.remove("destaque"),2200);}
   }));
 }
+// Elenco: bloco repetível por personagem
+let nPersonagem=0;
+function blocoPersonagem(){
+  nPersonagem++;
+  const fs=document.createElement("fieldset");
+  fs.className="personagem-form";
+  fs.innerHTML=`<legend>Personagem ${nPersonagem}</legend>
+  <div class="grade2">
+  <label>Nome<input name="p_nome" required maxlength="80"></label>
+  <label>Papel<select name="p_papel" required>
+    <option value="Protagonista">Protagonista</option><option value="Vilão">Vilão</option>
+    <option value="Apoio">Apoio</option><option value="Outro">Outro</option></select></label>
+  <label>Rank / classe<input name="p_rank" required maxlength="80" placeholder="Ex.: Rank F, maga de gelo S"></label>
+  <label>Olho aceso<input name="p_olho" required maxlength="80" placeholder="Ex.: âmbar em glow dourado"></label>
+  </div>
+  <label>Visual e marcas<textarea name="p_visual" required rows="2" placeholder="Cabelo, roupa-assinatura, cicatriz, idade aparente"></textarea></label>
+  <label>Motivação<textarea name="p_motivacao" required rows="2" placeholder="O que ele quer. Vilão: sem remorso, por quê"></textarea></label>`;
+  document.getElementById("elenco-form").appendChild(fs);
+}
+blocoPersonagem();blocoPersonagem();
+document.getElementById("add-personagem").addEventListener("click",blocoPersonagem);
 document.getElementById("form").addEventListener("submit",async e=>{
   e.preventDefault();const f=new FormData(e.target);
-  const body=Object.fromEntries(f.entries());body.status="aguardando";
-  const r=await fetch(SUPABASE_URL+"/rest/v1/historias",{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(body)});
-  document.getElementById("msg").textContent=r.ok?"Enviada. Aguardando aprovação do Wizard.":"Erro ao enviar. Confira os campos e tente de novo.";
-  if(r.ok)e.target.reset();
+  const nomes=f.getAll("p_nome"),papeis=f.getAll("p_papel"),ranks=f.getAll("p_rank"),
+        olhos=f.getAll("p_olho"),visuais=f.getAll("p_visual"),motivacoes=f.getAll("p_motivacao");
+  const elenco=nomes.map((n,i)=>`• ${n} — ${papeis[i]} · ${ranks[i]} · olho aceso: ${olhos[i]}\n  Visual/marcas: ${visuais[i]}\n  Motivação: ${motivacoes[i]}`).join("\n");
+  const estado=f.get("estado_etapa")+(f.get("estado_detalhes")?" — "+f.get("estado_detalhes"):"");
+  const completo={titulo:f.get("titulo"),titulo_video:f.get("titulo_video"),premissa:f.get("premissa"),
+    elenco,sistema:f.get("sistema"),mundo:f.get("mundo"),tom_narracao:f.get("tom_narracao"),
+    formato_video:f.get("formato_video"),estado,regras:f.get("regras"),autor:f.get("autor"),status:"aguardando"};
+  let r=await fetch(SUPABASE_URL+"/rest/v1/historias",{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(completo)});
+  if(!r.ok){
+    // Banco ainda sem as colunas novas (schema-v2.sql não executado):
+    // empacota os blocos novos nas colunas antigas, sem perder nada.
+    const legado={titulo:completo.titulo,premissa:completo.premissa,
+      protagonista:elenco,viloes:"",sistema:completo.sistema,
+      regras:`Título do vídeo: ${completo.titulo_video}\nMundo: ${completo.mundo}\nTom e narração: ${completo.tom_narracao}\nFormato de vídeo: ${completo.formato_video}\nEstado/progresso: ${estado}\nRegras próprias: ${completo.regras}`,
+      autor:completo.autor,status:"aguardando"};
+    r=await fetch(SUPABASE_URL+"/rest/v1/historias",{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(legado)});
+  }
+  document.getElementById("msg").textContent=r.ok?"Enviada nos blocos padronizados. Aguardando aprovação do Wizard.":"Erro ao enviar. Confira os campos e tente de novo.";
+  if(r.ok){e.target.reset();document.getElementById("elenco-form").innerHTML="";nPersonagem=0;blocoPersonagem();blocoPersonagem();}
 });
 document.getElementById("copiar-briefing").addEventListener("click",async()=>{
   const historias=oficiais.map(h=>`- ${h.titulo}: ${h.premissa}`).join("\n");
@@ -199,7 +304,7 @@ Regras:
 1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em primeira pessoa com ritmo respirado, vilões sem remorso, auditoria quadro a quadro antes do render.
 2. Não repita premissa, personagem ou sistema das histórias oficiais:
 ${historias}
-3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
+3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
 4. Nada é publicado, comprado ou gasto sem meu sim explícito, vídeo a vídeo. Eu decido a versão final de tudo.
 5. Se algo que eu pedir conflitar com o padrão do hub, me avise antes de fazer.`;
   try{await navigator.clipboard.writeText(texto);
