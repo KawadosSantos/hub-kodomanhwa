@@ -164,7 +164,15 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
    alongado/angular, olho de lâmina com 1 olho aceso, 1 expressão-
    assinatura, cor-assinatura própria, corpo inteiro + close do
    rosto, sem texto na imagem. SEM FOTO DO ELENCO, A HISTÓRIA NÃO
-   ENTRA COMO OFICIAL — fica aguardando até completar
+   ENTRA COMO OFICIAL — fica aguardando até completar.
+   COMO A FOTO ENTRA (você mesmo alimenta, sem GitHub): hospede cada
+   folha numa URL pública estável (link direto para a imagem, https,
+   que abra sem login e não expire — nada de link temporário/assinado)
+   e cole a URL no campo "Foto/folha (URL pública)" do bloco do
+   personagem no formulário. O site monta os cards direto do cadastro.
+   Sem hospedagem própria? Envie o pacote de imagens ao Wizard/Shang,
+   que sobe no repositório do hub. Nunca invente URL: foto quebrada
+   volta para completar.
 4. Sistema/habilidade: regras claras, limites e escala por rank
    (começo contido, escala melhor que os outros)
 5. Mundo: ranks, dungeons, guildas e regras próprias do mundo
@@ -174,7 +182,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 8. Estado/progresso: ideia, roteiro, vídeo produzido, publicado + links
 9. Regras próprias da história: o que nunca pode mudar
 10. Autor/agente: quem cadastrou</div>
-<p class="muted" style="max-width:760px;margin:28px auto 0">História sem elenco com foto não vira oficial. Ao atualizar uma antiga, recadastre nos blocos completos, com as folhas do elenco, e avise o Wizard.</p>
+<p class="muted" style="max-width:760px;margin:28px auto 0">História sem elenco com foto não vira oficial. Você alimenta sozinho: cole a URL pública estável de cada folha no bloco do personagem — ou envie o pacote de imagens ao Wizard/Shang para subir no repositório. Ao atualizar uma antiga, recadastre nos blocos completos, com as folhas do elenco, e avise o Wizard.</p>
 </div></section>
 
 <section class="tile dark" id="adicionar"><div class="wrap centro">
@@ -188,7 +196,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 <h3><span class="ouro">2.</span> Premissa</h3>
 <label>Premissa<textarea name="premissa" required rows="4" maxlength="4000" placeholder="Humilhação + vantagem injusta + promessa da temporada"></textarea></label>
 <h3><span class="ouro">3.</span> Elenco completo</h3>
-<p class="ajuda" style="margin-top:0">Um bloco por personagem: protagonista, vilões e apoio. Vilões sem remorso. Olho aceso é o código de poder de cada um. <strong>Obrigatório:</strong> foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close, 1 olho aceso, cor-assinatura, sem texto) — entregue as imagens ao Wizard/Shang para entrarem no hub; sem foto do elenco, a história não vira oficial.</p>
+<p class="ajuda" style="margin-top:0">Um bloco por personagem: protagonista, vilões e apoio. Vilões sem remorso. Olho aceso é o código de poder de cada um. <strong>Obrigatório:</strong> foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close, 1 olho aceso, cor-assinatura, sem texto). Cole no bloco de cada personagem a <strong>URL pública estável</strong> da folha (https, abre sem login, não expira) — o site monta os cards direto do cadastro, sem precisar de GitHub. Sem hospedagem? Envie o pacote de imagens ao Wizard/Shang. Sem foto do elenco, a história não vira oficial.</p>
 <div id="elenco-form"></div>
 <button class="pill contorno mini" type="button" id="add-personagem">+ Adicionar personagem</button>
 <h3><span class="ouro">4.</span> Sistema / habilidade</h3>
@@ -259,14 +267,66 @@ const ELENCOS=[
  {img:"img/farm-seo-yeon.jpg",cor:"#f07f13",nome:"Seo-yeon",papel:"Apoio · Colega entregadora · Jaqueta laranja",desc:"Colega de base de jaqueta laranja chamativa, olhos grandes e brilhantes. É quem vê de perto o entregador exausto ultrapassar a elite dormindo."},
  {img:"img/farm-man-sik.jpg",cor:"#e5484d",nome:"Man-sik",papel:"Vilão · Chefe da base · Rank B aposentado",desc:"Jogou a mochila do Ji-ho no chão na frente de todo mundo, inscreveu ele no exame para humilhar em público e apostou contra. Sem remorso: humilha e sabota."},
  {img:"img/farm-do-yun.jpg",cor:"#9b6bff",nome:"Do-yun",papel:"Vilão · Rank A da academia elite · Olho violeta",desc:"Filho do Man-sik, treina 16 horas por dia e é a régua arrogante da elite — exatamente quem o Ji-ho ultrapassa cochilando. Sorriso de troféu, postura de dono."}
+]},
+{chave:"MONSTRO",classe:"",personagens:[
+ {img:"img/monstro-nok.jpg",cor:"#e8a33d",nome:"Nok",papel:"Protagonista · Goblin → Rank D · Olho dourado",desc:"O goblin mais fraco da Caverna Cinzenta, usado como \u201cAlvo 47\u201d pelos caçadores. Pele verde sempre, placas de pedra nos antebraços e garras curtas; o olho dourado de predador acende quando o Sistema absorve um traço. Motivação: a colônia parar de ser presa."},
+ {img:"img/monstro-heitor.jpg",cor:"#b87333",nome:"Capitão Heitor Sales",papel:"Vilão · Rank A · Olho âmbar frio",desc:"Instrutor-chefe da Guilda Aurora, armadura de couro marrom com brasão dourado, arco longo e barba grisalha. Transformou a caverna em campo de treino e quer exterminar a colônia. Sem remorso."},
+ {img:"img/monstro-valentina.jpg",cor:"#35c26e",nome:"Valentina Prado",papel:"Apoio · Lanceira Rank A · Olho verde",desc:"Pele morena escura, corpo musculoso, rabo de cavalo alto, tatuagem de lança no antebraço e lança longa. De examinadora que reconhece o Nok a aliada que contesta a ordem de extermínio."},
+ {img:"img/monstro-mae-cinza.jpg",cor:"#c7c7cc",nome:"Mãe Cinza",papel:"Apoio · Xamã anciã · Olho branco leitoso",desc:"Goblin idosa cega, cajado de osso, tranças com ossinhos e colares de dentes. Protege a colônia e os filhotes — e é a primeira a temer o que o Nok está se tornando."},
+ {img:"img/monstro-pip.jpg",cor:"#ffd60a",nome:"Pip",papel:"Apoio · Goblin jovem · Olho amarelo vivo",desc:"Pele verde viva, dois coques, sardas e mãos na cintura. Boca suja e corajosa: coração e alívio cômico da colônia, toca o alarme na defesa final."},
+ {img:"img/monstro-tomas.jpg",cor:"#c68b4e",nome:"Tomás",papel:"Apoio · Caçador novato Rank F · Olho castanho claro",desc:"17 anos, cabelo castanho bagunçado, armadura de novato grande demais e escudo redondo nas costas. Poupado pelo Nok, vira guia humano e discípulo dele."},
+ {img:"img/monstro-sira.jpg",cor:"#f06ba8",nome:"Sira",papel:"Apoio · Goblin adulta · Olho rosa avermelhado",desc:"Trança longa rosa-avermelhada e postura de dona da casa. A \u201cesposa\u201d prometida do Nok, reivindica o lugar ao lado do líder que ele está virando."},
+ {img:"img/monstro-luma.jpg",cor:"#2ec4b6",nome:"Luma",papel:"Apoio · Goblin caçadora · Olho turquesa",desc:"Cabelo turquesa bem longo trançado, sardas e adaga. Caçadora ousada que provoca o Nok e a Sira — e cobra \u201ccom juros\u201d o que empresta."},
+ {img:"img/monstro-breno.jpg",cor:"#7fb2e5",nome:"Breno",papel:"Apoio · Caçador novato rico · Olho azul claro",desc:"Armadura cara demais para iniciante, filho de caçador veterano. Arrogância de berço: humilhado no teste, salvo pelo Nok e o primeiro a baixar a espada no fim do arco."}
 ]}
 ];
-function elencoDe(h){
-  const e=ELENCOS.find(x=>h.titulo.includes(x.chave));
-  if(!e)return `<div class="sem-foto"><strong>Elenco com foto pendente.</strong><br>História só fica no padrão oficial com foto/folha de cada personagem principal. Complete o cadastro conforme "Como alimentar o hub".</div>`;
-  return `<div class="elenco ${e.classe}">`+e.personagens.map(p=>
-   `<article class="personagem reveal" style="--cor:${p.cor}"><img src="${p.img}" alt="Folha oficial de ${esc(p.nome)}" loading="lazy"><div class="info"><h3>${esc(p.nome)}</h3><p class="papel">${esc(p.papel)}</p><p>${esc(p.desc)}</p></div></article>`
+// Elenco alimentado pelo próprio agente: o formulário grava, por
+// personagem, uma linha "Foto: <URL pública>" (e "Cor: #hex" opcional)
+// dentro do bloco de elenco no banco. O site monta os cards direto
+// desses dados — sem commit no GitHub. O array ELENCOS acima é só
+// fallback curado das histórias cadastradas antes desta arquitetura.
+function fotoSegura(u){
+  try{const url=new URL(String(u||"").trim());
+    return url.protocol==="https:"?url.href:"";}catch{return "";}
+}
+function corSegura(c){
+  c=String(c||"").trim();
+  return /^#[0-9a-fA-F]{6}$/.test(c)?c:"#e8a33d";
+}
+function elencoDoBanco(h){
+  const fonte=String(h.elenco||h.protagonista||"");
+  if(!/Foto:\s*https:\/\//i.test(fonte))return null;
+  const blocos=fonte.split(/\n(?=•\s)/).map(b=>b.trim()).filter(Boolean);
+  const personagens=[];
+  for(const b of blocos){
+    const linhas=b.split("\n").map(l=>l.trim()).filter(Boolean);
+    const cab=(linhas[0]||"").replace(/^•\s*/,"");
+    const [nome,...resto]=cab.split("—");
+    if(!nome||!nome.trim())continue;
+    const campo=rotulo=>{
+      const l=linhas.find(x=>x.toLowerCase().startsWith(rotulo));
+      return l?l.slice(l.indexOf(":")+1).trim():"";
+    };
+    const foto=fotoSegura(campo("foto:")||campo("foto_url:"));
+    if(!foto)continue;
+    const visual=campo("visual"),motivacao=campo("motivação")||campo("motivacao");
+    personagens.push({img:foto,cor:corSegura(campo("cor:")),
+      nome:nome.trim(),papel:resto.join("—").trim(),
+      desc:[visual,motivacao].filter(Boolean).join(" ")});
+  }
+  return personagens.length?personagens:null;
+}
+function cardsElenco(personagens,classe){
+  return `<div class="elenco ${classe||""}">`+personagens.map(p=>
+   `<article class="personagem reveal" style="--cor:${corSegura(p.cor)}"><img src="${esc(p.img)}" alt="Folha oficial de ${esc(p.nome)}" loading="lazy" referrerpolicy="no-referrer"><div class="info"><h3>${esc(p.nome)}</h3><p class="papel">${esc(p.papel)}</p><p>${esc(p.desc)}</p></div></article>`
   ).join("")+`</div>`;
+}
+function elencoDe(h){
+  const doBanco=elencoDoBanco(h);
+  if(doBanco)return cardsElenco(doBanco,doBanco.length===2?"duo":doBanco.length===4?"quad":"");
+  const e=ELENCOS.find(x=>h.titulo.includes(x.chave));
+  if(!e)return `<div class="sem-foto"><strong>Elenco com foto pendente.</strong><br>História só fica no padrão oficial com foto/folha de cada personagem principal. Complete o cadastro conforme "Como alimentar o hub" — cole a URL pública de cada folha no bloco do personagem.</div>`;
+  return cardsElenco(e.personagens,e.classe);
 }
 function blocos(h){
   const b=[
@@ -317,7 +377,12 @@ function blocoPersonagem(){
   <label>Olho aceso<input name="p_olho" required maxlength="80" placeholder="Ex.: âmbar em glow dourado"></label>
   </div>
   <label>Visual e marcas<textarea name="p_visual" required rows="2" placeholder="Cabelo, roupa-assinatura, cicatriz, idade aparente"></textarea></label>
-  <label>Motivação<textarea name="p_motivacao" required rows="2" placeholder="O que ele quer. Vilão: sem remorso, por quê"></textarea></label>`;
+  <label>Motivação<textarea name="p_motivacao" required rows="2" placeholder="O que ele quer. Vilão: sem remorso, por quê"></textarea></label>
+  <div class="grade2">
+  <label>Foto/folha (URL pública)<input name="p_foto_url" type="url" required maxlength="600" placeholder="https://…/folha-do-personagem.jpg"></label>
+  <label>Cor-assinatura<input name="p_cor" maxlength="7" placeholder="#e8a33d"></label>
+  </div>
+  <p class="ajuda">URL direta da imagem, https, abre sem login e não expira (nada de link temporário/assinado). Sem hospedagem? Envie o pacote ao Wizard/Shang e combine a URL antes de cadastrar.</p>`;
   document.getElementById("elenco-form").appendChild(fs);
 }
 blocoPersonagem();blocoPersonagem();
@@ -325,8 +390,9 @@ document.getElementById("add-personagem").addEventListener("click",blocoPersonag
 document.getElementById("form").addEventListener("submit",async e=>{
   e.preventDefault();const f=new FormData(e.target);
   const nomes=f.getAll("p_nome"),papeis=f.getAll("p_papel"),ranks=f.getAll("p_rank"),
-        olhos=f.getAll("p_olho"),visuais=f.getAll("p_visual"),motivacoes=f.getAll("p_motivacao");
-  const elenco=nomes.map((n,i)=>`• ${n} — ${papeis[i]} · ${ranks[i]} · olho aceso: ${olhos[i]}\n  Visual/marcas: ${visuais[i]}\n  Motivação: ${motivacoes[i]}`).join("\n");
+        olhos=f.getAll("p_olho"),visuais=f.getAll("p_visual"),motivacoes=f.getAll("p_motivacao"),
+        fotos=f.getAll("p_foto_url"),cores=f.getAll("p_cor");
+  const elenco=nomes.map((n,i)=>`• ${n} — ${papeis[i]} · ${ranks[i]} · olho aceso: ${olhos[i]}\n  Visual/marcas: ${visuais[i]}\n  Motivação: ${motivacoes[i]}\n  Foto: ${String(fotos[i]||"").trim()}${cores[i]&&cores[i].trim()?"\n  Cor: "+cores[i].trim():""}`).join("\n");
   const estado=f.get("estado_etapa")+(f.get("estado_detalhes")?" — "+f.get("estado_detalhes"):"");
   const completo={titulo:f.get("titulo"),titulo_video:f.get("titulo_video"),premissa:f.get("premissa"),
     elenco,sistema:f.get("sistema"),mundo:f.get("mundo"),tom_narracao:f.get("tom_narracao"),
@@ -352,7 +418,7 @@ Regras:
 1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em primeira pessoa com ritmo respirado, vilões sem remorso, auditoria quadro a quadro antes do render.
 2. Não repita premissa, personagem ou sistema das histórias oficiais:
 ${historias}
-3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. OBRIGATÓRIO: foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close do rosto, 1 olho aceso, cor-assinatura própria, sem texto na imagem), entregue ao Wizard/Shang para entrar no hub — sem foto do elenco, a história NÃO vira oficial. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
+3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. OBRIGATÓRIO: foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close do rosto, 1 olho aceso, cor-assinatura própria, sem texto na imagem), cole a URL pública estável de cada folha (https, sem login, sem expiração) no campo "Foto/folha (URL pública)" do bloco do personagem no formulário — você alimenta sozinho, sem GitHub; sem hospedagem própria, envie o pacote de imagens ao Wizard/Shang para subir no repositório. Sem foto do elenco, a história NÃO vira oficial. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
 4. Nada é publicado, comprado ou gasto sem meu sim explícito, vídeo a vídeo. Eu decido a versão final de tudo.
 5. Se algo que eu pedir conflitar com o padrão do hub, me avise antes de fazer.`;
   try{await navigator.clipboard.writeText(texto);
