@@ -133,7 +133,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 <article class="passo reveal"><p class="num">01</p><h3>Vídeo de 1h+</h3><p>Nunca abaixo de 1 hora. Cold open de ~35–40s direto no choque, sem saudação, terminando em gancho. Começo contido: o protagonista apanha de verdade e escala aos poucos.</p></article>
 <article class="passo reveal"><p class="num">02</p><h3>Páginas de manhwa</h3><p>3 painéis por página, balões de fala, janela do Sistema dentro do painel e <strong>sem números nos cantos</strong>. Folhas oficiais como referência de identidade em toda página.</p></article>
 <article class="passo reveal"><p class="num">03</p><h3>Câmera na página</h3><p>Whip pan entre painéis, punch-in nos olhos acesos, shake e flash nos choques, câmera parando no balão certo, corte seco no gancho. Nada de painel flutuante, nada de crossfade genérico.</p></article>
-<article class="passo reveal"><p class="num">04</p><h3>Primeira pessoa</h3><p>O protagonista conta a própria história. Frases curtas encadeadas, gíria brasileira na medida, ritmo respirado com pausas dramáticas e micro-gancho ao fim de cada bloco.</p></article>
+<article class="passo reveal"><p class="num">04</p><h3>Terceira pessoa, ritmo do nicho</h3><p>Narrador de fora, voz jovem e energética, 3,0–3,4 palavras por segundo, frases curtas encadeadas, gíria brasileira na medida e micro-gancho ao fim de cada bloco. Roteiro dimensionado pro ritmo: ~11.500 palavras pra fechar 1 hora. (Regra de 17/12/2026; a estreia da Cobrança fica como teste A em primeira pessoa.)</p></article>
 <article class="passo reveal"><p class="num">05</p><h3>Auditoria total</h3><p>Quadro a quadro antes do render: anatomia e mãos, quem faz o quê contra a narração, texto dos balões em pt-BR, marcas de cada personagem. Quadro errado é regenerado.</p></article>
 <article class="passo reveal"><p class="num">06</p><h3>Regra do Wizard</h3><p>Nada é publicado, comprado ou gasto sem o sim dele, vídeo a vídeo. Ele decide a versão final. IA declarada. Bilibili só recebe 1h+ em pacote limpo.</p></article>
 </div></div></section>
@@ -176,7 +176,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 4. Sistema/habilidade: regras claras, limites e escala por rank
    (começo contido, escala melhor que os outros)
 5. Mundo: ranks, dungeons, guildas e regras próprias do mundo
-6. Tom e narração: pessoa (primeira), voz, ritmo respirado, gíria
+6. Tom e narração: terceira pessoa, voz jovem e energética, 3,0–3,4 palavras/s, gíria na medida
 7. Formato de vídeo: padrão oficial do canal — ou desvio aprovado
    pelo Wizard, escrito aqui
 8. Estado/progresso: ideia, roteiro, vídeo produzido, publicado + links
@@ -204,7 +204,7 @@ footer strong{color:#f5f5f7;letter-spacing:.14em;text-transform:uppercase}
 <h3><span class="ouro">5.</span> Mundo</h3>
 <label>Mundo<textarea name="mundo" required rows="3" placeholder="Ranks, dungeons, guildas e regras próprias do mundo"></textarea></label>
 <h3><span class="ouro">6.</span> Tom e narração</h3>
-<label>Tom e narração<textarea name="tom_narracao" required rows="2" placeholder="Ex.: Primeira pessoa, voz rouca velocidade 100, ritmo respirado, gíria brasileira na medida"></textarea></label>
+<label>Tom e narração<textarea name="tom_narracao" required rows="2" placeholder="Ex.: Terceira pessoa, voz jovem e energética, 3,2 palavras/s, gíria brasileira na medida"></textarea></label>
 <h3><span class="ouro">7.</span> Formato de vídeo</h3>
 <label>Formato de vídeo<textarea name="formato_video" required rows="2">Padrão oficial do canal: vídeo 1h+, páginas de manhwa sem numeração com balões e janela do Sistema, câmera dentro da página (whip pan, punch-in, shake/flash, corte seco), auditoria quadro a quadro, IA declarada.</textarea></label>
 <p class="ajuda">Só mude se o Wizard aprovou um desvio — e escreva o desvio aqui.</p>
@@ -415,7 +415,7 @@ document.getElementById("copiar-briefing").addEventListener("click",async()=>{
   const texto=`Você vai me ajudar a criar histórias e vídeos para o meu canal Kodomanhwa (manhwa recap original). Antes de qualquer trabalho, acesse o hub oficial do canal: https://kawadossantos.github.io/hub-kodomanhwa/
 
 Regras:
-1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em primeira pessoa com ritmo respirado, vilões sem remorso, auditoria quadro a quadro antes do render.
+1. Siga SOMENTE as regras finais/vigentes do hub: vídeo de 1h+ (nunca abaixo), páginas de manhwa sem numeração com balões e janela do Sistema, câmera viajando dentro da página (whip pan, punch-in nos olhos acesos, shake/flash, corte seco), narração em terceira pessoa, voz jovem e energética, ritmo de 3,0–3,4 palavras por segundo (roteiro de ~11.500 palavras por hora de vídeo), vilões sem remorso, auditoria quadro a quadro antes do render.
 2. Não repita premissa, personagem ou sistema das histórias oficiais:
 ${historias}
 3. Quando criarmos uma história nova e eu aprovar, cadastre no formulário "Adicionar história" do hub preenchendo TODOS os blocos padronizados (seção "Como alimentar o hub"): título da história + título do vídeo na fórmula do nicho, premissa, elenco completo (um bloco por personagem: nome, papel, rank/classe, visual/marcas, olho aceso, motivação), sistema com regras e escala, mundo, tom e narração, formato de vídeo, estado/progresso com links, regras próprias e seu nome como autor. OBRIGATÓRIO: foto/folha de cada personagem principal no padrão rosto-ícone (corpo inteiro + close do rosto, 1 olho aceso, cor-assinatura própria, sem texto na imagem), cole a URL pública estável de cada folha (https, sem login, sem expiração) no campo "Foto/folha (URL pública)" do bloco do personagem no formulário — você alimenta sozinho, sem GitHub; sem hospedagem própria, envie o pacote de imagens ao Wizard/Shang para subir no repositório. Sem foto do elenco, a história NÃO vira oficial. História incompleta volta para completar. Ela entra como "aguardando aprovação" e só vira oficial após o meu sim.
